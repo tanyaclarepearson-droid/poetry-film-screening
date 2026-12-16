@@ -1,0 +1,66 @@
+[
+  {
+    "name": "01_Demo_Landscape_With_Tone.mp4",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 960,
+        "height": 540,
+        "pix_fmt": "yuv420p"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "117589"
+    }
+  },
+  {
+    "name": "02_Demo_Portrait_With_Tone.mp4",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 540,
+        "height": 960,
+        "pix_fmt": "yuv420p"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "113633"
+    }
+  },
+  {
+    "name": "03_Demo_Quiet_Film.mp4",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 960,
+        "height": 540,
+        "pix_fmt": "yuv420p"
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "17808"
+    }
+  }
+]

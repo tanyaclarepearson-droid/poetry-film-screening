@@ -1,0 +1,171 @@
+{
+  "app": "/workspace/scratch/196209e0b2d2/Poetry_Film_Premiere_Complete_v2/Poetry_Film_Player.html",
+  "method": "Node VM execution of actual inline application script with explicit simulated DOM/media events. No live browser used.",
+  "appSHA": "ab229fba0cc4670ac899a80ff46197db8dacb2d00cc51b7c4cb5f9dbd0af251d",
+  "limitations": [
+    "Actual browser decoding/playback not tested",
+    "Real Fullscreen API and visual layout not tested",
+    "Audible speaker output not tested",
+    "macOS/Safari not tested"
+  ],
+  "passed": 39,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Startup: no queue, holding mode, play/preview disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Add three media fixtures: natural order, metadata, labels",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate and unsupported files do not create extra queue entries",
+      "status": "PASS"
+    },
+    {
+      "name": "Corrupt metadata produces recoverable error without blocking usable files",
+      "status": "PASS"
+    },
+    {
+      "name": "Reorder retains selected and actively playing file identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Queue buttons have labels; move and selection delegation work",
+      "status": "PASS"
+    },
+    {
+      "name": "Audio preview pauses main playback, stops at end, and keeps holding screen",
+      "status": "PASS"
+    },
+    {
+      "name": "Starting main playback stops preview; later selection stops preview",
+      "status": "PASS"
+    },
+    {
+      "name": "Hold and Pause & Notice preserve playhead; resume returns to film",
+      "status": "PASS"
+    },
+    {
+      "name": "End transition marks shown and selects next without autoplay",
+      "status": "PASS"
+    },
+    {
+      "name": "Optional appreciation after ending and last-film end/replay state",
+      "status": "PASS"
+    },
+    {
+      "name": "Active removal detaches before URL revocation; current queue continues",
+      "status": "PASS"
+    },
+    {
+      "name": "Clear queue releases all URLs and resets controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Filename markup remains literal text and does not enter audience labels",
+      "status": "PASS"
+    },
+    {
+      "name": "Simulated media play error gives recovery path and next-film access",
+      "status": "PASS"
+    },
+    {
+      "name": "Simulated gesture denial is retryable without marking film corrupt",
+      "status": "PASS"
+    },
+    {
+      "name": "Presentation fallback state and Escape exit without Fullscreen API",
+      "status": "PASS"
+    },
+    {
+      "name": "No network/storage APIs used through selection, preview, playback, cleanup",
+      "status": "PASS"
+    },
+    {
+      "name": "Space after clicking audience Hold resumes current film",
+      "status": "PASS"
+    },
+    {
+      "name": "Space after main-view Hold follows announced resume instruction",
+      "status": "PASS"
+    },
+    {
+      "name": "Teacher Resume control continues from paused position",
+      "status": "PASS"
+    },
+    {
+      "name": "Presentation makes background inert and restores it on exit",
+      "status": "PASS"
+    },
+    {
+      "name": "Exit presentation pauses active film while preserving position",
+      "status": "PASS"
+    },
+    {
+      "name": "Metadata timeout becomes unverified and permits explicit rehearsal",
+      "status": "PASS"
+    },
+    {
+      "name": "Removing during pending metadata cancels probe and revokes URL",
+      "status": "PASS"
+    },
+    {
+      "name": "Metadata rerender preserves focused queue control",
+      "status": "PASS"
+    },
+    {
+      "name": "Start here opens and closes a guide from the player",
+      "status": "PASS"
+    },
+    {
+      "name": "Start here pauses a running film and preserves queue, selection, and playhead",
+      "status": "PASS"
+    },
+    {
+      "name": "Start here stops an audio preview without removing selected files",
+      "status": "PASS"
+    },
+    {
+      "name": "One click loads three synthetic demo Files without autoplay",
+      "status": "PASS"
+    },
+    {
+      "name": "Guide demo button loads the same local synthetic films",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeated demo activation neither duplicates nor erases the queue",
+      "status": "PASS"
+    },
+    {
+      "name": "Demos cannot replace or mix into an existing classroom-film queue",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo films can reorder, preview, play, remove, clear, and load again",
+      "status": "PASS"
+    },
+    {
+      "name": "Original Choose films control still opens picker and accepts local files",
+      "status": "PASS"
+    },
+    {
+      "name": "Embedded demo File bytes exactly match the tested synthetic originals",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo session clearly labels queue and protects against classroom-file mixing",
+      "status": "PASS"
+    },
+    {
+      "name": "Clearing rehearsal restores the real film picker and removes demo state",
+      "status": "PASS"
+    },
+    {
+      "name": "A demo decoding error gives a retryable message without creating a broken queue",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "pair": "primary button",
+    "foreground": "#fffdf5",
+    "background": "#355d45",
+    "contrast": 7.36,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "light button",
+    "foreground": "#354936",
+    "background": "#fdfbf5",
+    "contrast": 9.41,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "demo button",
+    "foreground": "#503d30",
+    "background": "#e6d3c2",
+    "contrast": 7.05,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "intro heading",
+    "foreground": "#354a35",
+    "background": "#e7e6e0",
+    "contrast": 7.7,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "intro paragraph",
+    "foreground": "#53644b",
+    "background": "#e7e6e0",
+    "contrast": 5.1,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "header eyebrow",
+    "foreground": "#5d6b51",
+    "background": "#e6e9df",
+    "contrast": 4.63,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "header date",
+    "foreground": "#626b57",
+    "background": "#e6e9df",
+    "contrast": 4.54,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "kicker",
+    "foreground": "#596a4d",
+    "background": "#e7e6e0",
+    "contrast": 4.67,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "stage status",
+    "foreground": "#586c4e",
+    "background": "#e7e6e0",
+    "contrast": 4.58,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "section eyebrow",
+    "foreground": "#55654a",
+    "background": "#e7e6e0",
+    "contrast": 5.02,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "card eyebrow",
+    "foreground": "#557041",
+    "background": "#f4f3ec",
+    "contrast": 4.99,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "drop hint",
+    "foreground": "#59684f",
+    "background": "#f4f3ec",
+    "contrast": 5.37,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "queue empty body",
+    "foreground": "#5a694f",
+    "background": "#eff3e6",
+    "contrast": 5.22,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "queue meta selected",
+    "foreground": "#53674a",
+    "background": "#e4edd5",
+    "contrast": 5.1,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "queue number selected",
+    "foreground": "#4c6c36",
+    "background": "#e4edd5",
+    "contrast": 4.96,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "queue footer",
+    "foreground": "#536348",
+    "background": "#edf1e2",
+    "contrast": 5.63,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "demo note",
+    "foreground": "#456037",
+    "background": "#e8efd9",
+    "contrast": 5.96,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "detail body",
+    "foreground": "#58684e",
+    "background": "#f4f3ec",
+    "contrast": 5.39,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "field label",
+    "foreground": "#4a613e",
+    "background": "#f4f3ec",
+    "contrast": 6.15,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "sound status",
+    "foreground": "#46643c",
+    "background": "#f4f3ec",
+    "contrast": 6.0,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "page keys",
+    "foreground": "#5c6c51",
+    "background": "#e7e6e0",
+    "contrast": 4.52,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "keyboard key",
+    "foreground": "#415a35",
+    "background": "#e4ecd7",
+    "contrast": 6.31,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "guide text",
+    "foreground": "#344b35",
+    "background": "#f9f9ee",
+    "contrast": 8.99,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "guide muted",
+    "foreground": "#62695c",
+    "background": "#f9f9ee",
+    "contrast": 5.36,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "guide link",
+    "foreground": "#355c3e",
+    "background": "#fffff6",
+    "contrast": 7.59,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "guide link caption",
+    "foreground": "#596a4c",
+    "background": "#fffff6",
+    "contrast": 5.82,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "guide summary",
+    "foreground": "#2b653f",
+    "background": "#f9f9ee",
+    "contrast": 6.53,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "status",
+    "foreground": "#4a613d",
+    "background": "#e8efdd",
+    "contrast": 5.81,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "error status",
+    "foreground": "#704323",
+    "background": "#f4e7d7",
+    "contrast": 6.86,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "transport gold",
+    "foreground": "#503d30",
+    "background": "#e6d3c2",
+    "contrast": 7.05,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "audience main button",
+    "foreground": "#38562d",
+    "background": "#f0f4e6",
+    "contrast": 7.41,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "audience dark button",
+    "foreground": "#f3f7e8",
+    "background": "#30472f",
+    "contrast": 9.32,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "audience dark hover",
+    "foreground": "#f3f7e8",
+    "background": "#445f3c",
+    "contrast": 6.54,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "film error overlay",
+    "foreground": "#405b38",
+    "background": "#f1f5e9",
+    "contrast": 6.85,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "audience toast",
+    "foreground": "#3d5b32",
+    "background": "#f4f8ea",
+    "contrast": 7.1,
+    "threshold": 4.5,
+    "passes": true
+  },
+  {
+    "pair": "drag handle selected",
+    "foreground": "#6b825b",
+    "background": "#e4edd5",
+    "contrast": 3.5,
+    "threshold": 3,
+    "passes": true
+  }
+]

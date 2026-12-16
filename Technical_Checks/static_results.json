@@ -1,0 +1,65 @@
+{
+  "app": "/workspace/scratch/196209e0b2d2/Poetry_Film_Brick_and_Botany_Cozy/index.html",
+  "app_sha256": "2dfb014f22e77ff9f216b06d0c4a99f9f0966184ed6e518146e2fb178aae704e",
+  "script_sha256": "7682a5c7b16eba745b88f502939943c56cab35c24651b7a722d1a1ebba72ae34",
+  "method": "Focused static inspection for the Cozy styling revision and byte parity against the previously validated baseline. No new application-state suite or browser run. Image decoding validates only the newly embedded artwork. Synthetic videos were not decoded again because exact bytes match the previously verified movies.",
+  "passed": 20,
+  "failed": 0,
+  "checks": {
+    "entrypoints_byte_identical": true,
+    "application_javascript_unchanged": true,
+    "content_security_policy_unchanged": true,
+    "unique_dom_ids": true,
+    "script_element_ids_resolve": true,
+    "accessibility_references_resolve": true,
+    "all_loaded_resources_embedded": true,
+    "no_external_css_urls": true,
+    "no_css_imports": true,
+    "no_external_scripts": true,
+    "no_network_storage_recording_calls": true,
+    "all_images_embedded_and_valid": true,
+    "no_unresolved_art_placeholders": true,
+    "navigation_paths_exist": true,
+    "guide_links_keep_player_tab": true,
+    "three_demo_manifest_unchanged": true,
+    "all_demo_bytes_match_packaged_originals": true,
+    "start_here_and_demos_controls_retained": true,
+    "reduced_motion_support_retained": true,
+    "privacy_block_retained": true
+  },
+  "images": [
+    {
+      "id": null,
+      "embedded": true,
+      "valid": true,
+      "mime": "image/png",
+      "width": 1586,
+      "height": 992,
+      "format": "PNG",
+      "bytes": 3004229,
+      "sha256": "a679ce3c7b46b5425a1c9500827f4bd5f22115be63d9a37a81bbd6f4ea06ad87"
+    }
+  ],
+  "resources": [
+    [
+      "link",
+      "href",
+      "data:image/svg+xml"
+    ],
+    [
+      "img",
+      "src",
+      "data:image/png;base64"
+    ]
+  ],
+  "navigation_links": [
+    "START_HERE.html",
+    "Existing_Materials/iMovie_Studio_Filmmaker_Edition.pdf#page=8",
+    "Existing_Materials/Poetry_Appreciation_Print_Set.pdf#page=2"
+  ],
+  "limitations": [
+    "No live browser or visual layout test",
+    "No actual native fullscreen, browser decoding, macOS/Safari, or speaker output test",
+    "Static color checks cannot establish text contrast over every image pixel"
+  ]
+}
