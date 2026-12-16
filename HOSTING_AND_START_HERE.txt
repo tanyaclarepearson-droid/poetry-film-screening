@@ -1,0 +1,26 @@
+THE BRICK & BOTANY SCREENING ROOM
+A cozy classroom revision with grey brick wallpaper, taller desks and stools, and plants.
+
+TRY IT LOCALLY FIRST
+1. Unzip Poetry_Film_Brick_and_Botany_Cozy.zip on your screening Mac.
+2. Open index.html or Poetry_Film_Player.html in your browser.
+3. Choose Try 3 demo films, then Enter screening and Play film.
+4. Try Holding, Pause & Notice, sound preview, and reordering.
+5. Choose Clear demo films before selecting your actual downloaded movies.
+
+Start here opens inside the player. The full guide and original PDF links open
+in separate tabs. The complete folder supplies those offline links.
+
+The three synthetic demos and background image are embedded in each player HTML.
+The Artwork and Demo_Films folders provide separate copies for reuse or fallback.
+
+OPTIONAL GITHUB / NETLIFY USE
+This is a downloadable version; nothing has been published for you.
+For your existing site, upload the extracted contents at the repository root,
+replacing files with matching names, then let your connected site redeploy.
+For a separate comparison site, use these same extracted contents in a new repo.
+index.html must sit in the published folder. Upload contents, not the ZIP itself
+or an extra enclosing folder. Keep earlier downloads for comparison.
+
+Keep student movie files in your approved district/local locations. The player
+reads the files you select on your computer; it does not upload them.
