@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="screening-room-version" content="2.2-navigation">
+<meta name="screening-room-version" content="2.3-compact-controls">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
@@ -196,15 +196,43 @@ dialog .notice { background: #e9f0dc; border-color: #bfd2ac; color: #415c37; }
 
 
 /* New controls use this room’s existing colour palette. */
-/* Screening navigation: controls stay available on holding and paused screens. */
+/* Screening navigation and queue tools. */
 .stage-status-group{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:11px;color:var(--ink)}
 .transport-secondary{padding-top:0}.queue-instructions{margin-top:12px;color:var(--muted)}.queue-programme-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.queue-programme-actions button{font-size:11px;min-height:39px;flex:1;padding:8px 10px}
 .queue-order-controls{padding:12px 13px;background:var(--cream);border:1px solid var(--line);border-radius:8px;margin-top:14px}.queue-order-controls .field-label{margin-top:0}.queue-order-controls .row{gap:8px;margin:7px 0}.queue-order-controls input{width:70px;min-height:40px;border:1px solid var(--line);border-radius:6px;padding:7px;background:var(--white);color:var(--ink)}.queue-order-controls button{min-height:40px;font-size:12px}.queue-order-controls p{overflow-wrap:anywhere;font-size:11px}.queue-actions{flex-wrap:wrap}.queue-actions button{min-height:34px;font-size:11px}.queue-actions button[data-action="play"]{background:var(--green);color:var(--white);border-color:var(--green)}.queue-panel.editing-queue{outline:2px solid var(--gold);outline-offset:3px}.queue-tools{gap:10px}.queue-tools .mini-note{max-width:220px}
-.audience-controls{width:min(930px,calc(100% - 36px));max-height:calc(100% - 100px);overflow:auto;padding:12px 15px;gap:9px}.audience-context,.audience-navigation,.audience-utilities{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;width:100%}.audience-context{justify-content:space-between;font-size:11px;color:var(--white);padding-bottom:3px;border-bottom:1px solid var(--gold)}.screening-hint{color:var(--white);font-size:10px}.audience-controls #audiencePlay{background:var(--cream);font-weight:750;min-width:120px}.audience-controls #audienceQueue{border-color:var(--gold);color:var(--white)}.audience-utilities button{font-size:11px;min-height:34px;padding:6px 10px}
-.screening-access{display:none;position:absolute;z-index:12;right:20px;top:17px;min-height:36px;padding:7px 12px;border-color:var(--gold);background:var(--forest);color:var(--white);font-size:11px}.screening-access:hover:enabled{background:var(--green)}.screening-access:focus-visible{outline-color:var(--gold)}body.presenting .screening-access{display:block;cursor:pointer}.stage.controls-hidden:has(.screening-access:hover){cursor:auto}
 #filmPickerDialog{color:var(--ink);z-index:30}#filmPickerChoice{display:block;width:100%;margin-top:9px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font-size:14px;line-height:1.5}#filmPickerChoice option{padding:9px 7px}#filmPickerDialog .close-row{margin-top:18px}#filmPickerHint{font-size:13px}
 @media(max-width:540px){.audience-controls{padding:8px;gap:6px;max-height:65vh}.audience-context{justify-content:center}.screening-hint{display:none}.audience-navigation,.audience-utilities{gap:5px}.audience-controls button{font-size:10px;min-height:34px;padding:6px 8px}.screening-access{right:12px;top:10px;font-size:10px}.stage-status-group{font-size:10px;gap:5px}.queue-programme-actions button{font-size:12px}}
 
+
+
+/* Compact screening controls: the audience image is clear until Controls is opened. */
+.screening-access{display:none;position:absolute;z-index:14;right:18px;top:14px;min-height:34px;padding:6px 11px;border:1px solid var(--muted);border-radius:8px;background:var(--forest);color:var(--white);font-size:11px;font-weight:500;letter-spacing:.02em;gap:8px;opacity:.76;cursor:pointer;transition:opacity .16s ease,background .16s ease}
+body.presenting .screening-access{display:flex;align-items:center}
+body.presenting .screening-access:hover:enabled,body.presenting .screening-access:focus-visible,body.presenting .screening-access[aria-expanded="true"]{opacity:1;background:var(--forest);color:var(--white)}
+body.presenting .screening-access:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.presenting .stage.controls-idle .screening-access{opacity:.32}
+body.presenting .stage.controls-idle.film-mode .screening-access{opacity:0}
+body.presenting .stage.controls-idle .screening-access:hover,body.presenting .stage.controls-idle .screening-access:focus-visible{opacity:1}
+body.presenting .stage.controls-hidden{cursor:auto}
+body.presenting .stage.controls-hidden.controls-idle.film-mode{cursor:none}
+body.presenting .stage.controls-hidden:has(.screening-access:hover){cursor:auto}
+body.presenting .stage .audience-controls{position:absolute;left:auto;right:18px;top:56px;bottom:auto;transform:none;width:min(330px,calc(100% - 36px));max-width:none;max-height:calc(100% - 78px);overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:8px;padding:10px 12px 8px;border:1px solid var(--muted);border-radius:10px;background:var(--forest);color:var(--white);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:13;opacity:1;pointer-events:auto;cursor:auto;backdrop-filter:none}
+body.presenting .audience-controls[hidden],body.presenting .stage.controls-hidden .audience-controls{display:none!important;visibility:hidden;pointer-events:none}
+.audience-context{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:10px;line-height:1.4;color:var(--white);padding:0;border:0}
+body.presenting .audience-controls button{min-height:36px;padding:7px 8px;background:transparent;border:1px solid var(--muted);border-radius:6px;color:var(--white);font-size:11px;font-weight:500;line-height:1.2;box-shadow:none;white-space:normal}
+body.presenting .audience-controls button:hover:enabled{background:var(--green);color:var(--white);border-color:var(--gold)}
+body.presenting .audience-controls button:focus-visible,.screening-more summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.presenting .audience-controls #hideScreeningControls{min-width:30px;min-height:28px;padding:2px 6px;border-color:transparent;font-size:20px;line-height:1}
+.audience-navigation{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;width:100%}
+body.presenting .audience-controls #audiencePlay{min-width:0;background:var(--cream);border-color:var(--cream);color:var(--ink);font-weight:650}
+body.presenting .audience-controls #audiencePlay:hover:enabled{background:var(--white);border-color:var(--white);color:var(--ink)}
+.screening-more{width:100%;border:0;margin:0;padding:0;color:var(--white)}
+.screening-more summary{padding:7px 2px 3px;min-height:28px;cursor:pointer;font-size:10px;font-weight:500;line-height:1.4;color:var(--white)}
+.screening-more[open] summary{margin-bottom:7px}
+.audience-utilities{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+body.presenting .audience-controls .audience-utilities button{min-height:35px;font-size:10px;padding:7px 6px}
+body.presenting .audience-controls #audienceQueue{border-color:var(--gold);color:var(--white)}
+@media(max-width:540px){body.presenting .screening-access{right:12px;top:10px}body.presenting .stage .audience-controls{right:12px;top:52px;width:min(330px,calc(100% - 24px));max-height:calc(100% - 68px);padding:9px 10px}.audience-navigation{gap:5px}}
 
 </style>
 </head>
@@ -228,11 +256,13 @@ dialog .notice { background: #e9f0dc; border-color: #bfd2ac; color: #415c37; }
 <div id="noticeScreen" class="screen notice-screen" hidden><div class="eyebrow">Pause &amp; Notice</div><h2 id="noticeTitle" class="screen-title">A moment that stayed</h2><p id="noticePrompt" class="prompt">I noticed…</p><p id="noticeFollow" class="prompt">That moment helped me picture, feel, or understand…</p><div class="screen-footer">Think quietly, sketch, or use your appreciation card.</div></div>
 <video id="film" class="film" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback nofullscreen" disableremoteplayback disablepictureinpicture hidden aria-label="Selected poetry film"></video>
 <div id="filmOverlay" class="film-overlay" hidden><h2>A brief intermission.</h2><p>We’ll begin again in a moment.</p></div>
-<button id="revealScreening" class="screening-access" aria-controls="audienceControls" aria-expanded="true">Screening controls</button>
-<div class="audience-controls" id="audienceControls" aria-label="Screening controls">
-<div class="audience-context"><span id="audiencePosition">No films loaded</span><span class="screening-hint">Choose, replay, or change the order.</span></div>
-<div class="audience-navigation"><button id="audiencePrevious" disabled>← Previous film</button><button id="audiencePlay">Play film</button><button id="audienceNext">Next film →</button><button id="audienceRestart" disabled>↺ Restart film</button><button id="audienceChoose" disabled>Choose a film…</button></div>
-<div class="audience-utilities"><button id="audienceHold" class="dark">Holding screen</button><button id="audienceNotice" class="dark">Pause &amp; Notice</button><button id="audienceSoundOn" hidden>Sound on</button><button id="audienceQueue" class="dark">Queue &amp; order</button><button id="audienceStartOver" class="dark" disabled>Restart programme</button><button id="exitScreening" class="dark">Exit screening</button></div>
+<button id="revealScreening" class="screening-access" aria-label="Screening controls (C)" aria-controls="audienceControls" aria-expanded="false" aria-keyshortcuts="C" title="Screening controls · C">Controls <span aria-hidden="true">⌄</span></button>
+<div class="audience-controls" id="audienceControls" role="group" aria-label="Screening controls" aria-hidden="true" hidden inert>
+<div class="audience-context"><span id="audiencePosition">No films loaded</span><button id="hideScreeningControls" aria-label="Hide screening controls" title="Hide controls · C">×</button></div>
+<div class="audience-navigation"><button id="audiencePrevious" aria-label="Previous film" disabled>← Previous</button><button id="audiencePlay">Play film</button><button id="audienceNext" aria-label="Next film">Next →</button></div>
+<details class="screening-more" id="screeningMore"><summary>More controls</summary>
+<div class="audience-utilities"><button id="audienceRestart" disabled>↺ Restart film</button><button id="audienceChoose" disabled>Choose a film…</button><button id="audienceHold">Holding screen</button><button id="audienceNotice">Pause &amp; Notice</button><button id="audienceSoundOn" hidden>Sound on</button><button id="audienceQueue">Queue &amp; order</button><button id="audienceStartOver" disabled>Restart programme</button><button id="exitScreening">Exit screening</button></div>
+</details>
 </div>
 <dialog id="filmPickerDialog" aria-labelledby="filmPickerTitle" aria-describedby="filmPickerHint">
 <div class="guide-heading"><div><div class="eyebrow">Your programme</div><h2 id="filmPickerTitle">Choose a film.</h2></div><button id="cancelFilmPicker" class="small">Back to screen</button></div>
@@ -252,7 +282,7 @@ dialog .notice { background: #e9f0dc; border-color: #bfd2ac; color: #415c37; }
 <label class="field-label" for="volume">Player volume</label><div class="slider-row"><input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"><output id="volumeValue" for="volume">80%</output></div>
 <div class="sound-controls"><button id="soundOn" aria-describedby="soundState">Sound on</button></div><p id="soundState" class="sound-status" aria-live="polite">Player unmuted. Browser and speaker volume are separate.</p><p class="fine muted" style="margin-top:9px">Check the quietest voice on your classroom speakers. Preview is audible; use headphones if needed.</p></section>
 <section class="card detail-card" aria-labelledby="noticeHeading"><div class="eyebrow">An optional space between films</div><h2 id="noticeHeading">Let a moment stay.</h2><p class="fine">An invitation from your completed appreciation cards. No responses are entered here.</p><label class="field-label" for="noticeChoice">Invitation for the screen</label><select id="noticeChoice"><option value="0">A moment that stayed</option><option value="1">Words into images</option><option value="2">The voice of your poem</option><option value="3">Sound &amp; silence</option><option value="4">A choice that stayed</option></select><label class="toggle-row"><input id="autoNotice" type="checkbox"><span>Show this invitation after each film.<br><span class="muted">Otherwise, return to the holding screen.</span></span></label><p class="fine muted" style="margin-top:14px">You choose when the next film begins. A quiet breath, a sketch, a few words, or simply listening are all welcome.</p></section>
-</div><p class="keys">Screening keys: <kbd>Space</kbd> play / pause · <kbd>H</kbd> hold · <kbd>N</kbd> notice · <kbd>← / →</kbd> previous / next · <kbd>R</kbd> restart film · <kbd>Q</kbd> queue &amp; order · <kbd>F</kbd> full screen · <kbd>Esc</kbd> exit</p>
+</div><p class="keys">Screening keys: <kbd>Space</kbd> play / pause · <kbd>H</kbd> hold · <kbd>N</kbd> notice · <kbd>← / →</kbd> previous / next · <kbd>R</kbd> restart film · <kbd>Q</kbd> queue &amp; order · <kbd>C</kbd> controls · <kbd>F</kbd> full screen · <kbd>Esc</kbd> exit</p>
 </section>
 <aside class="card queue-panel" id="queuePanel" aria-labelledby="queueHeading"><div class="queue-head"><div class="eyebrow">Your programme</div><h2 id="queueHeading" tabindex="-1">The screening queue</h2><p id="queueSummary" class="queue-summary">No films added yet</p>
 <p class="fine queue-instructions">Click a title to select it. Use <strong>Play</strong> on any row to screen that film.</p>
@@ -275,7 +305,7 @@ dialog .notice { background: #e9f0dc; border-color: #bfd2ac; color: #415c37; }
 <p><strong>Choose a film</strong> pauses playback and opens your numbered list. Choose a title and <strong>Cue selected film</strong>; it waits on the holding screen until you press Play. Back to screen closes the list and leaves the old film paused at its place.</p>
 <p><strong>Queue &amp; order</strong> leaves full-screen screening and pauses without losing your place or files. Select a title and use Earlier / Later, drag its handle, or enter a position and choose Move. Each row also has a Play button. Return to screening when ready. If you are mirroring your display, the queue is visible on the projector too.</p>
 <p><strong>Restart programme</strong> keeps all your files and their order, clears the Shown markers, and places the first film on the holding screen. It waits for you to press Play. It does not reload the page or clear your queue.</p>
-<p>Controls stay visible while paused or holding. During playback, move the pointer or choose the small <strong>Screening controls</strong> button to reveal them. Film numbers identify what is actually playing or waiting.</p>
+<p>The audience screen starts clear. Open the small <strong>Controls</strong> button at the upper right, or press <strong>C</strong>, for Previous, Play/Pause, and Next. <strong>More controls</strong> holds Restart film, Choose a film, Queue &amp; order, and the other screening tools. The menu closes when playback starts or 1.5 seconds after you move away. It stays open while you point at it or use it with the keyboard; choose × or press C to close it. During a film, the corner button also fades after 1.5 seconds; move the pointer or press C to bring controls back. The native video controls still provide seeking and volume.</p>
 </details>
 <h3>Your first screening</h3>
 <ol>
@@ -303,7 +333,7 @@ dialog .notice { background: #e9f0dc; border-color: #bfd2ac; color: #415c37; }
 <p class="fine muted">The player shows its own mute and volume settings. It cannot check browser mute, your speakers, or whether an audio track is audible.</p>
 </details>
 <details class="guide-section"><summary>Screening keys and a simple fallback</summary>
-<table><tr><th>Key</th><th>Action</th></tr><tr><td>Space</td><td>Play, pause, or resume in screening view</td></tr><tr><td>H / N</td><td>Holding screen / Pause &amp; Notice in screening view</td></tr><tr><td>Left / Right arrow</td><td>Start the previous / next film in screening view, except when native video controls have focus</td></tr><tr><td>R / Q</td><td>Restart the current film / open Queue &amp; order in screening view</td></tr><tr><td>F / Escape</td><td>Enter / exit the screening view</td></tr></table>
+<table><tr><th>Key</th><th>Action</th></tr><tr><td>Space</td><td>Play, pause, or resume in screening view</td></tr><tr><td>H / N</td><td>Holding screen / Pause &amp; Notice in screening view</td></tr><tr><td>Left / Right arrow</td><td>Start the previous / next film in screening view, except when native video controls have focus</td></tr><tr><td>R / Q</td><td>Restart the current film / open Queue &amp; order in screening view</td></tr><tr><td>C</td><td>Open / close the compact screening controls</td></tr><tr><td>F / Escape</td><td>Enter / exit the screening view</td></tr></table>
 <p>If a movie will not play, open that file in <strong>QuickTime Player</strong>, then choose <strong>View → Enter Full Screen</strong>. Or select one movie in Finder and press <strong>Space</strong> for Quick Look. Follow a numbered filename order or your private paper list.</p>
 <p>MP4 with H.264 video and AAC audio is a practical target. MOV and other formats depend on the actual codec and browser. Renaming an extension does not convert a movie.</p></details>
 <details class="guide-section"><summary>Keep a copy ready offline</summary>
@@ -338,6 +368,7 @@ let fullscreenWasActive = false, selectionToken = 0;
 let lastAudibleVolume = .8;
 let filmPickerOpener = null;
 let inertBranches = [];
+let accessTimer = null, controlsKeyboard = false, pointerInsideControls = false;
 const pendingProbes = new Map();
 const byId = id => queue.find(item => item.id === id);
 const selected = () => byId(selectedId);
@@ -423,17 +454,20 @@ function syncControls() {
   for (const id of ['audiencePrevious', 'previousFilm']) { $(id).disabled = !usable(previous); $(id).title = previous ? 'Play film ' + filmNumber(previous.id) + ' from the beginning' : 'No previous film'; }
   for (const id of ['audienceRestart', 'restartFilm']) $(id).disabled = !usable(current);
   for (const id of ['audienceChoose', 'chooseFilmToPlay', 'audienceStartOver', 'restartProgramme', 'returnToScreening']) $(id).disabled = !queue.length;
+  $('audiencePrevious').textContent = '← Previous';
+  $('audienceNext').textContent = next ? 'Next →' : 'End';
+  $('audienceNext').setAttribute('aria-label', next ? 'Next film' : 'End of programme');
   const position = current ? (atEnd && !a ? 'Programme complete · ' + queue.length + (queue.length === 1 ? ' film' : ' films') : 'Film ' + filmNumber(current.id) + ' of ' + queue.length + (a ? (mode === 'film' && !film.paused ? ' · playing' : ' · paused') : usable(current) ? ' · ready' : ' · ' + itemStatus(current))) : 'No films loaded';
   $('audiencePosition').textContent = $('programmePosition').textContent = position;
   $('movePosition').disabled = $('moveSelected').disabled = !s;
   $('movePosition').max = String(Math.max(1, queue.length));
   if (document.activeElement !== $('movePosition')) $('movePosition').value = s ? String(queue.findIndex(x => x.id === s.id) + 1) : '1';
   $('moveSelectionLabel').textContent = s ? 'Selected: ' + s.file.name : 'Choose a film in the list.';
-  if (presenting) revealControls();
+  // Updating labels must not reopen the audience menu.
   $('stageState').textContent = mode === 'notice' ? 'Pause & Notice' : mode === 'film' ? (film.paused ? 'Film paused' : 'Film playing') : mode === 'error' ? 'Intermission · check the film' : atEnd ? 'End of queue' : 'Holding screen';
 }
 function showMode(next) {
-  mode = next; $('holdingScreen').hidden = next !== 'holding' && next !== 'error'; $('noticeScreen').hidden = next !== 'notice'; film.hidden = next !== 'film'; $('filmOverlay').hidden = next !== 'error'; stage.classList.toggle('film-mode', next === 'film'); syncControls(); revealControls();
+  mode = next; $('holdingScreen').hidden = next !== 'holding' && next !== 'error'; $('noticeScreen').hidden = next !== 'notice'; film.hidden = next !== 'film'; $('filmOverlay').hidden = next !== 'error'; stage.classList.toggle('film-mode', next === 'film'); syncControls(); if (presenting) hideControls();
 }
 function holdingCopy(kind = 'welcome') {
   $('holdingTitle').replaceChildren();
@@ -540,6 +574,7 @@ function openFilmPicker() {
   if (!queue.length || $('filmPickerDialog').open) return;
   filmPickerOpener = document.activeElement;
   stopPreview('Sound check stopped.'); playToken++; film.pause();
+  if (presenting) hideControls();
   $('filmPickerDialog').showModal(); syncFilmPicker((byId(activeId) || selected() || queue[0]).id);
   $('filmPickerChoice').focus(); revealControls();
 }
@@ -608,7 +643,7 @@ film.addEventListener('ended', () => {
   announce(next ? 'Film finished. Film ' + filmNumber(next.id) + ' is selected and waiting. Leave room for appreciation, then press Play.' : 'End of the queue. Thank you, poets and filmmakers. You can replay a selected film.');
 });
 film.addEventListener('error', () => { if (activeId !== null && film.getAttribute('src')) playbackError(activeId); });
-film.addEventListener('play', () => { if (!film.paused && mode === 'film') stopPreview(); syncControls(); }); film.addEventListener('pause', syncControls);
+film.addEventListener('play', () => { if (!film.paused && mode === 'film') stopPreview(); syncControls(); if (presenting) hideControls(); }); film.addEventListener('pause', syncControls);
 // A mute switch is separate from the saved volume level. Never copy mute into 0%.
 function syncSoundControls() {
   const level = film.volume;
@@ -644,16 +679,47 @@ preview.addEventListener('timeupdate', () => { if (previewId !== null && preview
 preview.addEventListener('ended', () => { if (previewId !== null) stopPreview('Sound check finished. A silent movie has no sound to preview.'); });
 preview.addEventListener('error', () => { if (previewId !== null) { stopPreview('Could not preview this file. Try QuickTime Player.'); announce('Preview could not decode the movie. Try its picture and sound in QuickTime Player.', true); } });
 function revealControls() {
+  // Pointer activity wakes only the small corner button, never the full menu.
   if (!presenting) return;
-  stage.classList.remove('controls-hidden'); clearTimeout(hideTimer);
+  stage.classList.remove('controls-idle'); clearTimeout(accessTimer);
+  accessTimer = setTimeout(() => {
+    if (presenting && $('audienceControls').hidden && !$('filmPickerDialog').open && document.activeElement !== $('revealScreening')) stage.classList.add('controls-idle');
+  }, 1500);
+}
+function hideControls(restoreFocus = false) {
+  const panel = $('audienceControls');
+  clearTimeout(hideTimer);
+  if (panel.contains(document.activeElement)) (restoreFocus ? $('revealScreening') : stage).focus({preventScroll:true});
+  panel.hidden = true; panel.inert = true; panel.setAttribute('aria-hidden', 'true');
+  $('screeningMore').open = false;
+  stage.classList.add('controls-hidden');
+  $('revealScreening').setAttribute('aria-expanded', 'false');
+  controlsKeyboard = false; pointerInsideControls = false;
+  revealControls();
+}
+function scheduleControlsHide() {
+  clearTimeout(hideTimer);
+  if (!presenting || $('audienceControls').hidden) return;
+  hideTimer = setTimeout(() => {
+    if (!presenting || $('filmPickerDialog').open || pointerInsideControls) return;
+    if (controlsKeyboard && $('audienceControls').contains(document.activeElement)) return;
+    hideControls();
+  }, 1500);
+}
+function openControls(keyboard = false) {
+  if (!presenting) return;
+  controlsKeyboard = keyboard;
+  const panel = $('audienceControls');
+  panel.hidden = false; panel.inert = false; panel.setAttribute('aria-hidden', 'false');
+  stage.classList.remove('controls-hidden', 'controls-idle');
   $('revealScreening').setAttribute('aria-expanded', 'true');
-  if (mode === 'film' && !film.paused && !$('filmPickerDialog').open) {
-    hideTimer = setTimeout(() => {
-      if (presenting && mode === 'film' && !film.paused && !$('filmPickerDialog').open && !$('audienceControls').contains(document.activeElement)) {
-        stage.classList.add('controls-hidden'); $('revealScreening').setAttribute('aria-expanded', 'false');
-      }
-    }, 5000);
-  }
+  clearTimeout(accessTimer); clearTimeout(hideTimer);
+  if (keyboard) ($('audiencePlay').disabled ? $('hideScreeningControls') : $('audiencePlay')).focus({preventScroll:true});
+  scheduleControlsHide();
+}
+function toggleControls(keyboard = false) {
+  if ($('audienceControls').hidden) openControls(keyboard);
+  else hideControls(true);
 }
 function isolateStage() {
   if (inertBranches.length) return;
@@ -670,14 +736,25 @@ function restoreBackground() {
   inertBranches = []; stage.removeAttribute('role'); stage.removeAttribute('aria-modal');
 }
 async function enterScreening() {
-  stopPreview('Sound check stopped for screening.'); presenting = true; document.body.classList.add('presenting'); stage.focus(); isolateStage(); revealControls();
+  stopPreview('Sound check stopped for screening.'); presenting = true; document.body.classList.add('presenting'); stage.focus(); isolateStage(); hideControls();
   try { if (!document.fullscreenElement && stage.requestFullscreen) { await stage.requestFullscreen(); fullscreenWasActive = true; } else if (!stage.requestFullscreen) { screenToast('Screening fills the window. Use your browser’s full-screen view if needed.'); } }
   catch (_) { screenToast('Screening fills the window. Full screen is unavailable in this browser.'); }
 }
-function endPresentation() { playToken++; film.pause(); presenting = false; restoreBackground(); document.body.classList.remove('presenting'); stage.classList.remove('controls-hidden'); clearTimeout(hideTimer); $('enterScreening').focus({preventScroll: true}); }
+function endPresentation() { playToken++; film.pause(); presenting = false; restoreBackground(); document.body.classList.remove('presenting'); hideControls(); stage.classList.remove('controls-hidden', 'controls-idle'); clearTimeout(hideTimer); clearTimeout(accessTimer); $('enterScreening').focus({preventScroll: true}); }
 async function exitScreening() { if (document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch (_) {} } endPresentation(); }
 document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) { fullscreenWasActive = true; revealControls(); } else if (fullscreenWasActive) { fullscreenWasActive = false; endPresentation(); } });
-stage.addEventListener('pointermove', revealControls); stage.addEventListener('pointerdown', revealControls); stage.addEventListener('focusin', revealControls);
+stage.addEventListener('pointermove', revealControls);
+stage.addEventListener('pointerdown', event => {
+  controlsKeyboard = false; revealControls();
+  if (!$('audienceControls').hidden && !$('audienceControls').contains(event.target) && event.target.closest('#revealScreening') === null) hideControls();
+});
+stage.addEventListener('focusin', revealControls);
+$('audienceControls').addEventListener('pointerenter', () => { pointerInsideControls = true; clearTimeout(hideTimer); });
+$('audienceControls').addEventListener('pointerleave', () => { pointerInsideControls = false; scheduleControlsHide(); });
+$('audienceControls').addEventListener('pointerdown', () => { controlsKeyboard = false; });
+$('audienceControls').addEventListener('keydown', () => { controlsKeyboard = true; clearTimeout(hideTimer); });
+$('audienceControls').addEventListener('focusout', scheduleControlsHide);
+$('screeningMore').addEventListener('toggle', scheduleControlsHide);
 $('chooseFilms').onclick = () => $('fileInput').click(); $('fileInput').onchange = event => { const files = Array.from(event.target.files || []); event.target.value = ''; addFiles(files); };
 $('queueList').onclick = event => { const b = event.target.closest('button[data-action]'); const li = b?.closest('[data-id]'); if (!li) return; const id = Number(li.dataset.id), index = queue.findIndex(x => x.id === id); if (b.dataset.action === 'select') { selectFilm(id); renderQueue(id, 'select'); } else if (b.dataset.action === 'play') { selectFilm(id, false); playSelected(); } else if (b.dataset.action === 'up') moveFilm(id, index - 1, 'up'); else if (b.dataset.action === 'down') moveFilm(id, index + 1, 'down'); else if (b.dataset.action === 'remove') removeFilm(id); };
 $('queueList').addEventListener('dragstart', event => { const handle = event.target.closest('.drag-handle'), li = handle?.closest('[data-id]'); if (!li) { event.preventDefault(); return; } dragId = Number(li.dataset.id); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(dragId)); li.classList.add('dragging'); });
@@ -690,7 +767,7 @@ $('queuePanel').addEventListener('dragover', event => { if (Array.from(event.dat
 $('queuePanel').addEventListener('dragleave', event => { if (!event.currentTarget.contains(event.relatedTarget)) $('queuePanel').classList.remove('drop-active'); });
 $('queuePanel').addEventListener('drop', event => { if (event.dataTransfer?.files?.length) { event.preventDefault(); addFiles(Array.from(event.dataTransfer.files)); } $('queuePanel').classList.remove('drop-active'); });
 $('playSelected').onclick = playSelected; $('toggleFilm').onclick = togglePlayback; $('holdButton').onclick = hold; $('noticeButton').onclick = notice; $('enterScreening').onclick = enterScreening;
-function audienceAction(action) { return () => { action(); stage.focus({preventScroll:true}); revealControls(); }; }
+function audienceAction(action) { return () => { action(); hideControls(); stage.focus({preventScroll:true}); revealControls(); }; }
 $('audiencePlay').onclick = audienceAction(togglePlayback); $('audienceNext').onclick = audienceAction(playNext); $('audienceHold').onclick = audienceAction(hold); $('audienceNotice').onclick = audienceAction(notice); $('exitScreening').onclick = exitScreening;
 
 $('previousFilm').onclick = playPrevious; $('nextFilm').onclick = playNext; $('restartFilm').onclick = restartFilm;
@@ -700,7 +777,8 @@ $('moveSelected').onclick = moveSelectedToPosition;
 $('movePosition').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); moveSelectedToPosition(); } });
 $('audiencePrevious').onclick = audienceAction(playPrevious); $('audienceRestart').onclick = audienceAction(restartFilm);
 $('audienceChoose').onclick = openFilmPicker; $('audienceQueue').onclick = openQueueEditor; $('audienceStartOver').onclick = audienceAction(restartProgramme);
-$('revealScreening').onclick = () => { revealControls(); $('audiencePlay').focus({preventScroll:true}); };
+$('revealScreening').onclick = event => toggleControls(event.detail === 0);
+$('hideScreeningControls').onclick = () => hideControls(true);
 $('cancelFilmPicker').onclick = closeFilmPicker; $('cuePickedFilm').onclick = chooseFromPicker;
 $('filmPickerChoice').onchange = () => { $('cuePickedFilm').disabled = !usable(byId(Number($('filmPickerChoice').value))); };
 $('filmPickerDialog').addEventListener('cancel', event => { event.preventDefault(); closeFilmPicker(); });
@@ -722,7 +800,8 @@ document.addEventListener('keydown', event => {
   if (key === 'escape') { if (presenting && !document.fullscreenElement) { event.preventDefault(); exitScreening(); } return; }
   if (key === 'f') { event.preventDefault(); presenting ? exitScreening() : enterScreening(); return; }
   if (!presenting) return;
-  if (key === ' ' && event.target.closest('button')) return;
+  if (key === 'c') { event.preventDefault(); toggleControls(true); return; }
+  if (key === ' ' && event.target.closest('button,summary')) return;
   if (key === ' ') { event.preventDefault(); togglePlayback(); }
   else if (key === 'h') { event.preventDefault(); hold(); }
   else if (key === 'n') { event.preventDefault(); notice(); }
@@ -733,7 +812,7 @@ document.addEventListener('keydown', event => {
   revealControls();
 });
 window.addEventListener('beforeunload', event => { if (queue.length) { event.preventDefault(); event.returnValue = ''; } });
-window.addEventListener('pagehide', () => { if (disposed) return; disposed = true; stopPreview(); clearActive(); detachMedia(preview); for (const cancel of pendingProbes.values()) cancel(); for (const item of queue) URL.revokeObjectURL(item.url); });
+window.addEventListener('pagehide', () => { if (disposed) return; disposed = true; clearTimeout(accessTimer); clearTimeout(hideTimer); stopPreview(); clearActive(); detachMedia(preview); for (const cancel of pendingProbes.values()) cancel(); for (const item of queue) URL.revokeObjectURL(item.url); });
 film.volume = preview.volume = .8; syncSoundControls(); updateInvitation(); syncControls(); syncDemoControls();
 })();
 </script>
