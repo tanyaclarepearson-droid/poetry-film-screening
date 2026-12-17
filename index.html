@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="screening-room-version" content="2.4-direct-actions">
+<meta name="screening-room-version" content="2.5-film-controls">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
@@ -214,7 +214,7 @@ body.presenting .screening-access:focus-visible{outline:2px solid var(--gold);ou
 
 
 body.presenting .stage.controls-hidden{cursor:auto}
-body.presenting .stage.controls-hidden.controls-idle.is-playing{cursor:none}
+body.presenting .stage.controls-hidden.controls-idle.film-mode{cursor:none}
 body.presenting .stage.controls-hidden:has(.screening-access:hover){cursor:auto}
 body.presenting .stage .audience-controls{position:absolute;left:auto;right:18px;top:56px;bottom:auto;transform:none;width:min(330px,calc(100% - 36px));max-width:none;max-height:calc(100% - 78px);overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:8px;padding:10px 12px 8px;border:1px solid var(--muted);border-radius:10px;background:var(--forest);color:var(--white);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:13;opacity:1;pointer-events:auto;cursor:auto;backdrop-filter:none}
 body.presenting .audience-controls[hidden],body.presenting .stage.controls-hidden .audience-controls{display:none!important;visibility:hidden;pointer-events:none}
@@ -246,10 +246,10 @@ body.presenting .stage .screening-dock .screening-access{top:auto;right:auto;min
 body.presenting .stage .screening-dock .screening-access:hover,body.presenting .stage .screening-dock .screening-access[aria-expanded="true"]{border-color:var(--gold);background:var(--green);opacity:1}
 body.presenting .stage .screening-dock button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;opacity:1}
 body.presenting .stage .screening-dock button:disabled{opacity:.6;cursor:default}
-body.presenting .stage.controls-idle.is-playing .screening-dock{opacity:0;pointer-events:none}
-body.presenting .stage.controls-idle.is-playing .screening-dock:focus-within{opacity:1;pointer-events:auto}
+body.presenting .stage.controls-idle.film-mode .screening-dock{opacity:0;pointer-events:none}
+body.presenting .stage.controls-idle.film-mode .screening-dock:focus-within{opacity:1;pointer-events:auto}
 body.presenting .stage.controls-hidden.controls-idle{cursor:auto}
-body.presenting .stage.controls-hidden.controls-idle.is-playing{cursor:none}
+body.presenting .stage.controls-hidden.controls-idle.film-mode{cursor:none}
 body.presenting .stage:has(.screening-dock:hover){cursor:auto}
 body.presenting .stage .film-cue{display:none}
 body.presenting .stage .audience-controls{top:78px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);max-height:calc(100% - 96px)}
@@ -257,6 +257,16 @@ body.presenting .stage .audience-toast{top:84px;bottom:auto;max-width:min(560px,
 body.presenting .stage:has(.audience-controls:not([hidden])) .audience-toast{display:none}
 @media(max-width:540px){body.presenting .stage .screening-dock{top:12px;gap:5px;max-width:calc(100% - 24px)}body.presenting .stage .screening-dock button{min-height:40px;padding:8px 9px;font-size:11px}body.presenting .stage .screening-dock #quickPlay{min-width:0}body.presenting .stage .screening-dock .screening-access{min-width:54px;padding:8px 8px;font-size:10px}body.presenting .stage .audience-controls{top:64px;max-height:calc(100% - 80px)}body.presenting .stage .audience-toast{top:70px}}
 @media(max-width:340px){body.presenting .stage .screening-dock{max-width:calc(100% - 16px);gap:4px}body.presenting .stage .screening-dock button{font-size:10px;padding:8px 7px}body.presenting .stage .screening-dock .screening-access{min-width:48px}}
+
+
+/* Film frames use quiet corner controls; welcome and Notice remain easy to start. */
+body.presenting .stage.film-mode .screening-dock{top:auto;left:auto;right:20px;bottom:72px;transform:none;gap:6px;max-width:calc(100% - 40px);justify-content:flex-end}
+body.presenting .stage.film-mode .screening-dock button{min-height:34px;padding:7px 10px;font-size:11px;font-weight:500;border-color:var(--muted);background:var(--forest);color:var(--white);box-shadow:none}
+body.presenting .stage.film-mode .screening-dock #quickPlay{min-width:0;background:var(--forest);border-color:var(--muted);color:var(--white);font-weight:500}
+body.presenting .stage.film-mode .screening-dock #quickPlay:hover:enabled{background:var(--green);border-color:var(--gold);color:var(--white)}
+body.presenting .stage.film-mode .screening-dock .screening-access{min-width:54px;padding:7px 9px;font-size:10px}
+body.presenting .stage.film-mode .audience-controls{top:auto;left:auto;right:20px;bottom:116px;transform:none;max-height:calc(100% - 132px);flex-wrap:nowrap;justify-content:flex-start}
+@media(max-width:540px){body.presenting .stage.film-mode .screening-dock{right:12px;bottom:68px;gap:5px;max-width:calc(100% - 24px)}body.presenting .stage.film-mode .screening-dock button{font-size:10px;min-height:34px;padding:7px 7px}body.presenting .stage.film-mode .screening-dock .screening-access{min-width:48px;padding:7px 7px}body.presenting .stage.film-mode .audience-controls{right:12px;bottom:112px;max-height:calc(100% - 128px)}}
 
 </style>
 </head>
@@ -333,7 +343,7 @@ body.presenting .stage:has(.audience-controls:not([hidden])) .audience-toast{dis
 <p><strong>Choose a film</strong> pauses playback and opens your numbered list. Choose a title and <strong>Cue selected film</strong>; it waits on the holding screen until you press Play. Back to screen closes the list and leaves the old film paused at its place.</p>
 <p><strong>Queue &amp; order</strong> leaves full-screen screening and pauses without losing your place or files. Select a title and use Earlier / Later, drag its handle, or enter a position and choose Move. Each row also has a Play button. Return to screening when ready. If you are mirroring your display, the queue is visible on the projector too.</p>
 <p><strong>Restart programme</strong> keeps all your files and their order, clears the Shown markers, and places the first film on the holding screen. It waits for you to press Play. It does not reload the page or clear your queue.</p>
-<p><strong>Start right from the screen:</strong> choose the prominent <strong>Play film 01</strong> button at the top. <strong>Pause &amp; Notice</strong> is beside it and opens an invitation with one click, keeping your place. Choose <strong>Resume film</strong> to continue; choose Pause &amp; Notice again to return to the holding screen. These actions stay visible while holding, paused, or noticing. During playback they fade after 1.5 seconds; move the pointer to bring them back. <strong>Space</strong> plays or pauses, and <strong>N</strong> toggles Pause &amp; Notice.</p><p><strong>More</strong> or <strong>C</strong> opens the compact menu for Previous, Next, and the other tools. Its More controls section contains Restart film, Choose a film, Queue &amp; order, and Restart programme. The menu stays open while you point at it or use the keyboard, and closes when you start a film or move away. The native video controls still provide seeking and volume.</p>
+<p><strong>Begin from the holding screen:</strong> Play film 01 and Pause &amp; Notice are visible at the top. While a film is showing, including when paused, the same actions become a smaller, dark group at the lower right. They fade after 1.5 seconds of inactivity; move the pointer to bring them back. Pause &amp; Notice opens an invitation with one click and keeps your place. Resume film continues from the same place. These actions stay visible on holding and Notice screens. <strong>Space</strong> plays or pauses, and <strong>N</strong> toggles Pause &amp; Notice.</p><p><strong>More</strong> or <strong>C</strong> opens the compact menu for Previous, Next, and the other tools. During a film it opens just above the lower-right buttons. Its More controls section contains Restart film, Choose a film, Queue &amp; order, and Restart programme. The controls remain available while you point at them or navigate with the keyboard. The native video controls still provide seeking and volume.</p>
 </details>
 <h3>Your first screening</h3>
 <ol>
@@ -482,7 +492,7 @@ function syncControls() {
   $('quickPlay').disabled = $('audiencePlay').disabled;
   $('quickPlay').textContent = a || s ? (playingNow ? 'Ⅱ ' : '▶ ') + $('audiencePlay').textContent : 'Choose films first';
   $('quickNotice').setAttribute('aria-pressed', String(mode === 'notice'));
-  if (!playingNow) { clearTimeout(accessTimer); stage.classList.remove('controls-idle'); }
+  if (mode !== 'film') { clearTimeout(accessTimer); stage.classList.remove('controls-idle'); }
   const next = nextItem(), previous = previousItem(), current = a || s;
   for (const id of ['audienceNext', 'nextFilm']) { $(id).disabled = !usable(next); $(id).textContent = next ? (a ? 'Next film →' : 'Play next film →') : 'End of programme'; $(id).title = next ? 'Play film ' + filmNumber(next.id) + ' from the beginning' : 'No next film'; }
   for (const id of ['audiencePrevious', 'previousFilm']) { $(id).disabled = !usable(previous); $(id).title = previous ? 'Play film ' + filmNumber(previous.id) + ' from the beginning' : 'No previous film'; }
@@ -678,7 +688,7 @@ film.addEventListener('ended', () => {
   announce(next ? 'Film finished. Film ' + filmNumber(next.id) + ' is selected and waiting. Leave room for appreciation, then press Play.' : 'End of the queue. Thank you, poets and filmmakers. You can replay a selected film.');
 });
 film.addEventListener('error', () => { if (activeId !== null && film.getAttribute('src')) playbackError(activeId); });
-film.addEventListener('play', () => { if (!film.paused && mode === 'film') stopPreview(); syncControls(); if (presenting) { pointerInsideDock = false; hideControls(); } }); film.addEventListener('pause', syncControls);
+film.addEventListener('play', () => { if (!film.paused && mode === 'film') stopPreview(); syncControls(); if (presenting) { pointerInsideDock = false; hideControls(); } }); film.addEventListener('pause', () => { syncControls(); if (presenting && mode === 'film') revealControls(); });
 // A mute switch is separate from the saved volume level. Never copy mute into 0%.
 function syncSoundControls() {
   const level = film.volume;
@@ -714,12 +724,12 @@ preview.addEventListener('timeupdate', () => { if (previewId !== null && preview
 preview.addEventListener('ended', () => { if (previewId !== null) stopPreview('Sound check finished. A silent movie has no sound to preview.'); });
 preview.addEventListener('error', () => { if (previewId !== null) { stopPreview('Could not preview this file. Try QuickTime Player.'); announce('Preview could not decode the movie. Try its picture and sound in QuickTime Player.', true); } });
 function revealControls() {
-  // Waiting and paused screens keep the two everyday actions in plain sight.
+  // Welcome and Notice keep their actions visible; a film frame can stay quiet, even paused.
   if (!presenting) return;
   stage.classList.remove('controls-idle'); clearTimeout(accessTimer);
-  if (mode !== 'film' || film.paused) return;
+  if (mode !== 'film') return;
   accessTimer = setTimeout(() => {
-    if (presenting && mode === 'film' && !film.paused && $('audienceControls').hidden && !$('filmPickerDialog').open && !pointerInsideDock && !$('screeningDock').contains(document.activeElement)) stage.classList.add('controls-idle');
+    if (presenting && mode === 'film' && $('audienceControls').hidden && !$('filmPickerDialog').open && !pointerInsideDock && !$('screeningDock').contains(document.activeElement)) stage.classList.add('controls-idle');
   }, 1500);
 }
 function hideControls(restoreFocus = false) {
@@ -737,7 +747,7 @@ function scheduleControlsHide() {
   clearTimeout(hideTimer);
   if (!presenting || $('audienceControls').hidden) return;
   hideTimer = setTimeout(() => {
-    if (!presenting || $('filmPickerDialog').open || pointerInsideControls) return;
+    if (!presenting || $('audienceControls').hidden || $('filmPickerDialog').open || pointerInsideControls) return;
     if (controlsKeyboard && $('audienceControls').contains(document.activeElement)) return;
     hideControls();
   }, 1500);
@@ -786,7 +796,7 @@ stage.addEventListener('pointerdown', event => {
 });
 stage.addEventListener('focusin', revealControls);
 $('screeningDock').addEventListener('pointerenter', () => { pointerInsideDock = true; revealControls(); clearTimeout(accessTimer); });
-$('screeningDock').addEventListener('pointerleave', () => { pointerInsideDock = false; revealControls(); });
+$('screeningDock').addEventListener('pointerleave', () => { pointerInsideDock = false; if (!stage.classList.contains('controls-idle')) revealControls(); });
 $('screeningDock').addEventListener('focusout', revealControls);
 $('audienceControls').addEventListener('pointerenter', () => { pointerInsideControls = true; clearTimeout(hideTimer); });
 $('audienceControls').addEventListener('pointerleave', () => { pointerInsideControls = false; scheduleControlsHide(); });
@@ -818,8 +828,8 @@ $('audiencePrevious').onclick = audienceAction(playPrevious); $('audienceRestart
 $('audienceChoose').onclick = openFilmPicker; $('audienceQueue').onclick = openQueueEditor; $('audienceStartOver').onclick = audienceAction(restartProgramme);
 $('quickPlay').onclick = audienceAction(togglePlayback);
 $('quickNotice').onclick = audienceAction(toggleNotice);
-$('revealScreening').onclick = event => toggleControls(event.detail === 0);
-$('hideScreeningControls').onclick = () => hideControls(true);
+$('revealScreening').onclick = event => { const keyboard = event.detail === 0; toggleControls(keyboard); if (!keyboard) stage.focus({preventScroll:true}); };
+$('hideScreeningControls').onclick = event => hideControls(event.detail === 0);
 $('cancelFilmPicker').onclick = closeFilmPicker; $('cuePickedFilm').onclick = chooseFromPicker;
 $('filmPickerChoice').onchange = () => { $('cuePickedFilm').disabled = !usable(byId(Number($('filmPickerChoice').value))); };
 $('filmPickerDialog').addEventListener('cancel', event => { event.preventDefault(); closeFilmPicker(); });
